@@ -1,0 +1,350 @@
+@use '@/styles/_variables.scss' as *;
+
+/* ===================================================
+   OVERLAY
+=================================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* ===================================================
+   MODAL
+=================================================== */
+.modal {
+    width: 900px;
+    max-width: 96vw;
+    height: 85vh;
+    /* ⭐ chiều cao cố định */
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* giữ layout */
+}
+
+/* ===================================================
+   HEADER
+=================================================== */
+.modal-header {
+    flex-shrink: 0;
+    padding: 16px 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h2 {
+        font-size: 1.2rem;
+        margin: 0;
+        color: #333;
+    }
+
+    .close-btn {
+        background: none;
+        border: none;
+        font-size: 2rem;
+        cursor: pointer;
+        color: #999;
+        line-height: 1;
+
+        &:hover {
+            color: #000;
+        }
+    }
+}
+
+/* ===================================================
+   BODY (SCROLL CHÍNH)
+=================================================== */
+.modal-body {
+    flex: 1;
+    height: 100%;
+    /* ⭐ ép chiều cao */
+    min-height: 0;
+    /* ⭐ fix flex scroll */
+    overflow-y: scroll;
+    /* ⭐ LUÔN HIỆN THANH CUỘN */
+    overflow-x: hidden;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ===================================================
+   GENERAL INFO
+=================================================== */
+.general-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 0.95rem;
+
+            &:disabled {
+                background: #f1f3f5;
+                color: #777;
+            }
+
+            &:focus {
+                outline: none;
+                border-color: #4dabf7;
+            }
+        }
+    }
+}
+
+/* ===================================================
+   TABLE CONTAINER
+=================================================== */
+.table-container {
+    border: 1px solid #eaeaea;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    max-height: 420px;
+    /* ⭐ bảng có scroll riêng */
+}
+
+/* ===================================================
+   TABLE HEADER & ROW
+=================================================== */
+.table-row {
+    display: grid;
+    grid-template-columns: 2.5fr 80px 110px 140px 60px;
+    gap: 10px;
+    padding: 12px 16px;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.95rem;
+    background: #fff;
+
+    &.header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #f1f3f5;
+        font-weight: 700;
+        color: #495057;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+    }
+}
+
+/* Không có cột xóa */
+.table-row:not(:has(.btn-delete)) {
+    grid-template-columns: 2.5fr 80px 110px 140px;
+}
+
+/* ===================================================
+   TABLE CONTENT (SCROLL)
+=================================================== */
+.table-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: scroll;
+    /* ⭐ LUÔN CÓ THANH CUỘN */
+}
+
+/* ===================================================
+   ALIGN
+=================================================== */
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* ===================================================
+   PRODUCT
+=================================================== */
+.product-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    select {
+        width: 100%;
+        padding: 6px 8px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 0.9rem;
+    }
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+        font-size: 0.95rem;
+        color: #212529;
+    }
+
+    span {
+        font-size: 0.8rem;
+        color: #868e96;
+    }
+}
+
+/* ===================================================
+   IMAGE
+=================================================== */
+.thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+/* ===================================================
+   INPUT
+=================================================== */
+.input-qty {
+    width: 60px;
+    padding: 6px;
+    text-align: center;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* ===================================================
+   DELETE BUTTON
+=================================================== */
+.btn-delete {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #ffe3e3;
+    color: #e03131;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+        background: #ffc9c9;
+    }
+}
+
+/* ===================================================
+   FOOTER
+=================================================== */
+.modal-footer {
+    flex-shrink: 0;
+    padding: 16px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #e5e5e5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===================================================
+   TOTAL
+=================================================== */
+.total-section {
+    font-size: 1.1rem;
+    font-weight: 700;
+
+    span {
+        margin-left: 8px;
+        color: #d32f2f;
+        font-size: 1.3rem;
+    }
+}
+
+/* ===================================================
+   ACTIONS
+=================================================== */
+.actions {
+    display: flex;
+    gap: 10px;
+
+    button {
+        padding: 10px 18px;
+        border-radius: 8px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+    }
+
+    .btn-edit {
+        background: #fab005;
+        color: #000;
+    }
+
+    .btn-save {
+        background: #40c057;
+        color: #fff;
+    }
+
+    .btn-cancel {
+        background: #fa5252;
+        color: #fff;
+    }
+
+    .btn-close {
+        background: #868e96;
+        color: #fff;
+    }
+}
+
+/* ===================================================
+   SCROLLBAR STYLE (HIỆN RÕ)
+=================================================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f3f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #adb5bd;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #868e96;
+}
